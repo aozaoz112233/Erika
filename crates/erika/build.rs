@@ -177,7 +177,8 @@ fn android_glslc() -> PathBuf {
         ("windows", _) => "windows-x86_64",
         ("linux", "aarch64") => "linux-aarch64",
         ("linux", _) => "linux-x86_64",
-        ("macos", "aarch64") => "darwin-arm64",
+        // Google's macOS NDK packages keep the historical darwin-x86_64
+        // directory name even though glslc itself is a universal binary.
         ("macos", _) => "darwin-x86_64",
         (os, arch) => panic!("unsupported Android shader compiler host {os}/{arch}"),
     };
